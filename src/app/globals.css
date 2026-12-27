@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0d;
+  --color-coal: #141418;
+  --color-fire: #ff5a1f;
+  --color-amber: #ffb800;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --animate-marquee: marquee 28s linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%); } }
+}
+
+body { background: var(--color-ink); color: #f4f1ec; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
+section[id], footer[id] { scroll-margin-top: 5rem; }
+:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
+
+.glass { background: rgb(20 20 24 / 0.72); border: 1px solid rgb(255 255 255 / 0.09); backdrop-filter: blur(16px); }
+.btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .75rem 1.5rem; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-fire { background: var(--color-fire); color: #160702; box-shadow: 0 8px 36px rgb(255 90 31 / .4); }
+.btn-fire:hover { box-shadow: 0 12px 48px rgb(255 90 31 / .6); }
+
+.glow { position: absolute; inset: 14%; border-radius: 999px; filter: blur(64px); opacity: .55; transition: background-color .6s; }
+.bowl { filter: drop-shadow(0 28px 32px rgb(0 0 0 / .65)); transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
+.bowl-wrap:hover .bowl { transform: scale(1.06) rotate(-2deg); }
+
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.beam { position: relative; }
+.beam::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 70%, var(--color-fire), var(--color-amber), transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: beam 6s linear infinite;
+}
+@keyframes beam { to { --angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
