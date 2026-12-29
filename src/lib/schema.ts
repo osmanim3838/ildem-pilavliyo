@@ -1,5 +1,5 @@
 import { BASES, SAUCES, isRicePhoto, productName, type Base } from "@/data/menu";
-import { MAPS, SITE } from "@/data/site";
+import { DISTRICTS, DRINK_PRICES, MAPS, PRICE, PRIORITY_AREAS, SITE } from "@/data/site";
 
 export const jsonLd = {
   "@context": "https://schema.org",
@@ -20,21 +20,28 @@ export const jsonLd = {
   openingHours: "Mo-Su 11:00-03:00",
   servesCuisine: ["Turkish", "Tavuk Pilav", "Makarna"],
   priceRange: "₺₺",
+  currenciesAccepted: "TRY",
+  areaServed: [...PRIORITY_AREAS, ...DISTRICTS].map((name) => ({ "@type": "Place", name: `${name}, Kayseri` })),
   hasMap: MAPS.directions,
   potentialAction: { "@type": "OrderAction", target: SITE.orderUrl },
   hasMenu: {
     "@type": "Menu",
     name: `${SITE.name} Menü`,
     inLanguage: "tr",
-    hasMenuSection: (Object.keys(BASES) as Base[]).map((base) => ({
+    hasMenuSection: [...(Object.keys(BASES) as Base[]).map((base) => ({
       "@type": "MenuSection",
       name: `Soslu Tavuk ${BASES[base].suffix}`,
       hasMenuItem: SAUCES.map((s) => ({
         "@type": "MenuItem",
         name: productName(s, base),
+        offers: { "@type": "Offer", price: PRICE.dineIn, priceCurrency: "TRY" },
         description: `${BASES[base].label} üzerinde ${s.sauce}lu tavuk. ${s.description}`,
         ...(isRicePhoto(s, base) ? {} : { image: `${SITE.url}${s.image[base]}` }),
       })),
-    })),
+    })), {
+      "@type": "MenuSection",
+      name: "İçecekler",
+      hasMenuItem: DRINK_PRICES.map(([name, price]) => ({ "@type": "MenuItem", name, offers: { "@type": "Offer", price, priceCurrency: "TRY" } })),
+    }],
   },
 };

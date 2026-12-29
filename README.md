@@ -1,24 +1,27 @@
 # İldem Pilavliyo web sitesi
 
-Next.js 16, React 19, Tailwind CSS v4, GSAP, Lenis, Motion.
-
-## Çalıştırma
-Node 20.9 veya üstü gerekir.
-
     npm install
-    npm run dev        # http://localhost:3000
-    npm run build && npm start
+    npm run dev                    # http://localhost:3000
+    npm run build && npm start     # Node 20.9+
 
-## Yayına almadan önce
-1. **Alan adı:** `NEXT_PUBLIC_SITE_URL` değişkenini ayarlayın (`.env.example`). Canonical, Open Graph, sitemap ve JSON-LD bunu kullanır.
-2. **Google yorum bağlantısı:** `src/data/site.ts` > `MAPS.review`. İşletme Profilinizdeki "Yorum iste" bağlantısını yapıştırın.
-3. **Yorumlar:** `REVIEWS` listesine yalnızca gerçek ve izinli yorumları ekleyin.
-4. **Kontrol:** sos açıklamaları, acı dereceleri, Köriliyo / Mangallıyo fotoğraf eşleşmesi, teslimat bölgesi.
+Sayfalar: `/` (ana sayfa), `/menu`, `/paket-servis` (reklam açılış sayfası), `/gizlilik`.
 
-## Fotoğraf değiştirme
-Dosyayı `public/images/` içine koyun, `src/data/menu.ts` içindeki `img(...)` adını değiştirin.
-Makarna fotoğrafı için ilgili sosta `image: { pilav: "/images/koriliyo.png", makarna: "/images/koriliyo-makarna.png" }` yazın.
+## Nereden ne değişir
+- Fiyat, mahalle, SSS, WhatsApp numarası: `src/data/site.ts`
+- Soslar ve fotoğraflar: `src/data/menu.ts`
+- Alan adı ve Google kimlikleri: `.env.example` dosyasını `.env.local` olarak kopyalayın, doldurun, yeniden derleyin.
+- Google yorum bağlantısı: `MAPS.review`. Yorum listesi: `REVIEWS` (yalnızca gerçek yorumlar).
 
-## Yerel SEO (site dışı)
-- Google İşletme Profili: ad, adres, telefon ve saatler sitedekiyle birebir aynı olsun; site adresini ekleyin.
-- Google Search Console'a `sitemap.xml` gönderin.
+## Yayın
+1. Alan adı alın, Vercel gibi bir Next.js barındırmasına yükleyin, `NEXT_PUBLIC_SITE_URL` değerini ayarlayın.
+2. Google Search Console'da doğrulayıp `/sitemap.xml` gönderin.
+3. İşletme Profiline site adresini, menü bağlantısını (`/menu`) ve aynı saatleri, telefonu girin.
+
+## Google Ads
+- Dönüşüm eylemleri: arama, sipariş tıklaması, WhatsApp, yol tarifi. Etiketlerini `.env.local` içine yazın.
+- Açılış sayfası: `/paket-servis`. Konum: İldem, Beyazşehir, TOKİ, Serkent. Saat: 11:00-03:00.
+- Anahtar kelime örnekleri: "ildem tavuk pilav", "ildem paket servis", "beyazşehir tavuk pilav", "kayseri soslu tavuk makarna", "gece açık yemek melikgazi".
+- Negatif kelimeler: tarif, nasıl yapılır, iş ilanı, bayilik.
+
+Tepsi yalnızca hatırlatma listesidir; sipariş telefonla veya platformlardan verilir.
+Yayın öncesi `/gizlilik` metnini işletmenin resmi unvanıyla bir uzmana kontrol ettirin.

@@ -44,7 +44,6 @@ export const SAUCES: Sauce[] = [
 ];
 
 export const HEAT_LABELS = ["Acısız", "Hafif", "Orta", "Çok acı"] as const;
-export const DRINKS = ["Ayran", "Coca Cola", "Fanta", "Sprite"];
 export const productName = (s: Sauce, base: Base) => `${s.name} ${BASES[base].suffix}`;
 /** Makarna için ayrı fotoğraf henüz yoksa true. */
 export const isRicePhoto = (s: Sauce, base: Base) => base === "makarna" && s.image.makarna === s.image.pilav;

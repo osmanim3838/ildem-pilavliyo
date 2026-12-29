@@ -5,7 +5,7 @@ import { MAPS, SITE } from "@/data/site";
 
 export function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-2" aria-label="İldem Pilavliyo ana sayfa">
+    <a href="/" className="flex items-center gap-2">
       <svg viewBox="0 0 32 32" className="size-8 shrink-0 text-fire" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
         <path d="M4 17h24c0 6.500-5.500 11-12 11S4 23.500 4 17Z" />
         <path d="M11 12c-2-2.500 2-4.500 0-8M18 12c-2-2.500 2-4.500 0-8" />
@@ -48,7 +48,7 @@ function StatusBadge() {
 }
 
 export function Navbar() {
-  const links = [["#secici", "Sos Seçici"], ["#lezzetler", "Lezzetler"], ["#nasil", "Nasıl Çalışır?"], ["#iletisim", "İletişim"]];
+  const links = [["/#secici", "Sos Seçici"], ["/menu", "Menü & Fiyat"], ["/paket-servis", "Paket Servis"], ["#iletisim", "İletişim"]];
   return (
     <header className="glass fixed inset-x-0 top-0 z-50 border-x-0 border-t-0">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">

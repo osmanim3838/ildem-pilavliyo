@@ -11,6 +11,7 @@
   @keyframes marquee { to { transform: translateX(-50%); } }
 }
 
+html { overflow-x: clip; }
 body { background: var(--color-ink); color: #f4f1ec; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; }
 section[id], footer[id] { scroll-margin-top: 5rem; }
@@ -25,6 +26,22 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
 .glow { position: absolute; inset: 14%; border-radius: 999px; filter: blur(64px); opacity: .55; transition: background-color .6s; }
 .bowl { filter: drop-shadow(0 28px 32px rgb(0 0 0 / .65)); transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
 .bowl-wrap:hover .bowl { transform: scale(1.06) rotate(-2deg); }
+
+.step { display: grid; width: 2.75rem; height: 2.75rem; flex-shrink: 0; cursor: pointer; place-items: center; border-radius: 999px; background: rgb(255 255 255 / .09); font-weight: 800; }
+.tray { margin: auto auto 0; width: min(100%, 28rem); max-height: 85dvh; border: 1px solid rgb(255 255 255 / .12); border-radius: 1.75rem 1.75rem 0 0; background: var(--color-coal); color: inherit; }
+.tray[open] { animation: sheet .4s cubic-bezier(.2, 1, .3, 1); }
+.tray::backdrop { background: rgb(0 0 0 / .65); backdrop-filter: blur(4px); }
+@keyframes sheet { from { transform: translateY(100%); } }
+
+.steam { position: absolute; left: 36%; top: 44%; display: flex; gap: 3rem; z-index: 110; pointer-events: none; }
+.steam i { width: 14px; height: 90px; border-radius: 99px; background: linear-gradient(transparent, rgb(255 255 255 / .35), transparent); filter: blur(8px); animation: steam 3s ease-in-out infinite; }
+.steam i:nth-child(2) { animation-delay: -1s; }
+.steam i:nth-child(3) { animation-delay: -2s; }
+@keyframes steam { 0% { transform: translateY(30px) scaleY(.6); opacity: 0; } 50% { opacity: 1; transform: translate(10px, -10px); } 100% { transform: translate(-8px, -60px) scaleY(1.3); opacity: 0; } }
+
+main > section ~ section, footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+#secici, #lezzetler { content-visibility: auto; }
+@media (max-width: 1023px) { .beam::before { animation: none; } }
 
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .beam { position: relative; }
